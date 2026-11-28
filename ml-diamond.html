@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile Legends Diamond худалдаа | Хурдан, найдвартай</title>
+<meta name="description" content="Mobile Legends diamond-ыг Player ID-аар шууд цэнэглүүлээрэй. Нууц үг шаардахгүй. Монголд, төгрөгөөр төлнө.">
+<meta property="og:title" content="Mobile Legends Diamond худалдаа">
+<meta property="og:description" content="Player ID-аа бичээд diamond-оо сонгоход л болно. Нууц үг шаардахгүй.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF1FB;
+  --panel:#FFFFFF;
+  --ink:#121633;
+  --muted:#5A6290;
+  --line:#D3D9F0;
+  --gem:#0A8FC4;
+  --gem-2:#6E4BEA;
+  --gold:#B87800;
+  --gold-bg:#FFE9B8;
+  --cta:#5B3FE0;
+  --cta-ink:#FFFFFF;
+  --ok:#0E8A5F;
+  --bad:#C62F3E;
+  --focus:#0B6BCB;
+  --hero-a:#DCE3FF;
+  --hero-b:#EEF1FB;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0A0E24;
+    --panel:#131938;
+    --ink:#EEF2FF;
+    --muted:#9AA4D6;
+    --line:#2A3366;
+    --gem:#4DD8FF;
+    --gem-2:#8B6CFF;
+    --gold:#FFC857;
+    --gold-bg:#3A2C0A;
+    --cta:#7C5CFF;
+    --cta-ink:#FFFFFF;
+    --ok:#4FE0A8;
+    --bad:#FF7B88;
+    --focus:#7DB8FF;
+    --hero-a:#1B2260;
+    --hero-b:#0A0E24;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Onest',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+h1,h2,h3,.logo{font-family:'Exo 2',system-ui,sans-serif}
+
+/* Header */
+.top{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{font-weight:800;font-size:20px;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.logo svg{width:24px;height:24px}
+.contact{display:flex;gap:8px}
+.contact a{text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600}
+
+/* Hero */
+.hero{background:radial-gradient(120% 120% at 80% 0%,var(--hero-a),var(--hero-b) 70%);border-bottom:1px solid var(--line)}
+.hero-in{display:grid;gap:12px;padding:24px 0 32px}
+.hero h1{font-size:clamp(30px,8vw,56px);line-height:1.05;font-weight:800;letter-spacing:-.01em;max-width:14ch}
+.hero p{color:var(--muted);max-width:44ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;list-style:none}
+.facts li{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:500}
+.hero-gem{display:none}
+@media (min-width:760px){
+  .hero-in{grid-template-columns:1fr 260px;align-items:center;padding:40px 0 48px}
+  .hero-gem{display:block}
+  .hero-gem svg{width:100%;height:auto;filter:drop-shadow(0 18px 30px rgba(110,75,234,.35))}
+}
+
+/* Steps */
+.step{padding:28px 0 4px}
+.step-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.step-head .n{font-family:'Exo 2';font-weight:800;font-size:15px;background:var(--ink);color:var(--bg);border-radius:999px;width:28px;height:28px;display:inline-grid;place-items:center;flex:none}
+.step-head h2{font-size:22px;font-weight:700}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.row{display:grid;gap:12px}
+@media (min-width:560px){.row.two{grid-template-columns:2fr 1fr}}
+label{display:grid;gap:4px;font-size:14px;font-weight:600}
+label small{font-weight:400;color:var(--muted);font-size:13px}
+input[type=text],input[type=tel],input[type=number],input[inputmode]{padding:13px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);width:100%;font-size:16px}
+.help{font-size:13px;color:var(--muted);margin-top:10px}
+.help b{color:var(--ink)}
+
+/* Packages */
+.pk-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:620px){.pk-grid{grid-template-columns:repeat(3,1fr);gap:12px}}
+@media (min-width:900px){.pk-grid{grid-template-columns:repeat(4,1fr)}}
+.pk{position:relative;text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:14px 12px 12px;display:grid;gap:6px;transition:border-color .15s,transform .15s}
+.pk:hover{border-color:var(--gem-2)}
+.pk[aria-pressed="true"]{border-color:var(--cta);box-shadow:0 0 0 3px color-mix(in srgb,var(--cta) 25%,transparent)}
+.pk .g{height:52px;display:flex;align-items:flex-end}
+.pk .g svg{height:100%;width:auto}
+.pk .amt{font-family:'Exo 2';font-weight:800;font-size:24px;line-height:1}
+.pk .amt small{font-size:13px;font-weight:600;color:var(--muted);margin-left:4px}
+.pk .bonus{font-size:13px;color:var(--gold);background:var(--gold-bg);border-radius:6px;padding:1px 8px;width:fit-content;font-weight:600}
+.pk .pr{font-weight:700;font-size:16px}
+.pk .tick{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:999px;background:var(--cta);color:#fff;display:none;place-items:center;font-size:14px;font-weight:700}
+.pk[aria-pressed="true"] .tick{display:grid}
+.pk.pass .g{align-items:center;font-size:36px}
+
+/* Checkout */
+.sum{display:grid;gap:8px}
+.sum div{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.sum .t{font-family:'Exo 2';font-weight:800;font-size:22px;border-top:1px dashed var(--line);padding-top:10px;margin-top:4px}
+.sum span:first-child{color:var(--muted)}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-weight:500;font-size:14px}
+.check input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--cta)}
+.err{color:var(--bad);font-size:14px;min-height:22px;margin-top:8px;font-weight:500}
+.btn{width:100%;background:var(--cta);color:var(--cta-ink);border:0;border-radius:12px;padding:15px;font-weight:700;font-size:17px;font-family:'Exo 2'}
+.btn.alt{background:var(--panel);color:var(--ink);border:1px solid var(--line);font-family:'Onest';font-size:16px;font-weight:600;padding:13px;text-align:center;text-decoration:none;display:block}
+.stack{display:grid;gap:8px}
+
+/* Order result */
+#result{display:none}
+#result.show{display:block}
+.pay{display:grid;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0;font-size:15px}
+.pay div{display:flex;justify-content:space-between;gap:12px}
+.pay span:first-child{color:var(--muted)}
+.pay b{word-break:break-all;text-align:right}
+pre.txt{white-space:pre-wrap;font:inherit;font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0}
+.warn{background:var(--gold-bg);color:var(--ink);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:12px;border:1px solid var(--gold)}
+
+/* Info */
+.info{display:grid;gap:12px;padding:32px 0 12px}
+@media (min-width:700px){.info{grid-template-columns:repeat(3,1fr)}}
+.info .box h3{font-size:17px;margin-bottom:4px}
+.info .box p{color:var(--muted);font-size:14px}
+footer{padding:20px 0 30px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:20px}
+
+/* Sticky bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--panel);border-top:1px solid var(--line);padding:10px 16px;display:none}
+.bar.show{display:block}
+.bar-in{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.bar b{font-family:'Exo 2';font-size:18px;display:block;line-height:1.2}
+.bar span{font-size:13px;color:var(--muted)}
+.bar a{background:var(--cta);color:var(--cta-ink);text-decoration:none;border-radius:10px;padding:12px 20px;font-weight:700;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:40;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- Gem gradients (ашиглах газраа url(#...) гэж дууддаг) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9BF0FF"/><stop offset="1" stop-color="#22A6E8"/></linearGradient>
+    <linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6FD6FF"/><stop offset="1" stop-color="#5B3FE0"/></linearGradient>
+    <linearGradient id="gC" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1B7FD0"/><stop offset="1" stop-color="#7BE3FF"/></linearGradient>
+  </defs>
+</svg>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="top">
+      <a class="logo" href="#" aria-label="Нүүр"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#gemShape"/></svg><span id="shopName"></span></a>
+      <nav class="contact" aria-label="Холбоо барих">
+        <a id="fbTop" href="#" target="_blank" rel="noopener">Messenger</a>
+        <a id="telTop" href="#"></a>
+      </nav>
+    </div>
+    <div class="hero-in">
+      <div>
+        <h1>Mobile Legends diamond, ID-аараа шууд</h1>
+        <p>Player ID, Zone ID-аа бичээд багцаа сонгоно. Төлбөр төлсний дараа diamond таны данс руу орно.</p>
+        <ul class="facts">
+          <li id="fSpeed"></li>
+          <li>Нууц үг шаардахгүй</li>
+          <li>Төгрөгөөр төлнө</li>
+        </ul>
+      </div>
+      <div class="hero-gem" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><use href="#gemBig"/></svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Gem symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="gemShape" viewBox="0 0 24 24">
+      <polygon points="12,2 21,9 12,22 3,9" fill="url(#gB)"/>
+      <polygon points="12,2 21,9 12,9" fill="#fff" opacity=".28"/>
+      <polygon points="3,9 12,9 12,22" fill="#000" opacity=".16"/>
+    </symbol>
+    <symbol id="gemBig" viewBox="0 0 120 120">
+      <polygon points="60,6 106,44 60,114 14,44" fill="url(#gB)"/>
+      <polygon points="60,6 106,44 60,44" fill="#fff" opacity=".3"/>
+      <polygon points="14,44 60,44 60,114" fill="#000" opacity=".18"/>
+      <polygon points="60,6 36,44 60,44" fill="#fff" opacity=".14"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main class="wrap">
+
+  <section class="step" aria-labelledby="h1">
+    <div class="step-head"><span class="n">1</span><h2 id="h1">Тоглогчийн ID</h2></div>
+    <div class="box">
+      <div class="row two">
+        <label>Player ID <small>Тоглоомын профайл дээр харагдана</small>
+          <input id="uid" type="text" inputmode="numeric" autocomplete="off" placeholder="12345678" maxlength="12"></label>
+        <label>Zone ID <small>Хаалтан доторх тоо</small>
+          <input id="zone" type="text" inputmode="numeric" autocomplete="off" placeholder="1234" maxlength="6"></label>
+      </div>
+      <p class="help">Тоглоомоо нээгээд зүүн дээд буланд байгаа профайлаа дарахад <b>ID (Zone)</b> гэж харагдана. Жишээ нь <b>12345678 (1234)</b>.</p>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="h2">
+    <div class="step-head"><span class="n">2</span><h2 id="h2">Багцаа сонго</h2></div>
+    <div class="pk-grid" id="pkGrid"></div>
+  </section>
+
+  <section class="step" id="checkout" aria-labelledby="h3">
+    <div class="step-head"><span class="n">3</span><h2 id="h3">Захиалга баталгаажуулах</h2></div>
+    <div class="box" id="form">
+      <div class="sum">
+        <div><span>Багц</span><b id="sPk">Сонгоогүй</b></div>
+        <div><span>Player ID</span><b id="sId">-</b></div>
+        <div class="t"><span>Төлөх дүн</span><span id="sTotal" style="color:var(--ink)">0₮</span></div>
+      </div>
+      <label style="margin-top:14px">Таны утасны дугаар <small>Асуудал гарвал холбогдоход хэрэгтэй</small>
+        <input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="99112233"></label>
+      <label class="check"><input type="checkbox" id="ok"><span>Player ID болон Zone ID-аа зөв оруулсан. Буруу ID-д орсон diamond-ыг буцаах боломжгүй гэдгийг ойлгосон.</span></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" id="make">Захиалга үүсгэх</button>
+    </div>
+
+    <div class="box" id="result" aria-live="polite">
+      <h3 style="font-size:20px">Захиалга #<span id="rNo"></span> үүслээ</h3>
+      <p style="color:var(--muted);margin-top:4px">Доорх дансанд яг дээрх дүнг шилжүүлээд, гүйлгээний утга дээр захиалгын дугаараа бичнэ үү.</p>
+      <div class="pay">
+        <div><span>Банк</span><b id="bBank"></b></div>
+        <div><span>Дансны дугаар</span><b id="bAcc"></b></div>
+        <div><span>Хүлээн авагч</span><b id="bName"></b></div>
+        <div><span>Дүн</span><b id="bAmt"></b></div>
+        <div><span>Гүйлгээний утга</span><b id="bRef"></b></div>
+      </div>
+      <p style="font-weight:600;margin-bottom:6px">Төлсний дараа гүйлгээний зургаа дэлгүүрт илгээнэ үү:</p>
+      <pre class="txt" id="rText"></pre>
+      <div class="stack">
+        <button class="btn" id="copy">Захиалгыг хуулах</button>
+        <a class="btn alt" id="fbSend" href="#" target="_blank" rel="noopener">Messenger нээж зураг илгээх</a>
+        <a class="btn alt" id="smsSend" href="#">SMS-ээр илгээх</a>
+        <button class="btn alt" id="again">Шинэ захиалга</button>
+      </div>
+      <p class="warn">Бид таны тоглоомын нууц үг, Facebook эсвэл Moonton нэвтрэх кодыг хэзээ ч асуухгүй. Хэн нэгэн асуувал өгөхгүй байгаарай.</p>
+    </div>
+  </section>
+
+  <section class="info" aria-label="Түгээмэл асуулт">
+    <div class="box"><h3>Хэр удаан орох вэ?</h3><p id="iTime"></p></div>
+    <div class="box"><h3>Нууц үг хэрэгтэй юу?</h3><p>Үгүй. Зөвхөн Player ID болон Zone ID хэрэгтэй. Нууц үг асуувал бидэнд хэзээ ч ийм зүйл байхгүй.</p></div>
+    <div class="box"><h3>ID буруу бичвэл?</h3><p>Захиалга өгөхөөсөө өмнө ID-аа дахин шалгаарай. Буруу ID руу орсон diamond-ыг буцааж чадахгүй.</p></div>
+  </section>
+
+  <footer>
+    <p id="disc">Энэ сайт Moonton болон Mobile Legends: Bang Bang-тай холбоогүй бие даасан худалдаачин юм. Mobile Legends нь Moonton-ы бүртгэлтэй нэр.</p>
+  </footer>
+</main>
+
+<div class="bar" id="bar">
+  <div class="bar-in">
+    <div><b id="bPk"></b><span id="bPr"></span></div>
+    <a href="#checkout">Үргэлжлүүлэх</a>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ============ ЭНД ӨӨРИЙН МЭДЭЭЛЛЭЭ ОРУУЛНА ============ */
+const SHOP = {
+  name: "DiamondMN",                 // дэлгүүрийн нэр
+  phone: "99112233",                 // утасны дугаар
+  facebook: "https://m.me/tanii.page", // Facebook Messenger линк
+  speed: "5-15 минутад орно",        // хэр хурдан цэнэглэх
+  bank: "Хаан банк",
+  account: "5000000000",             // дансны дугаар
+  holder: "Таны нэр",                // данс эзэмшигчийн нэр
+};
+
+/* Багцууд. Үнийг өөрийнхөөрөө засна (доорх үнүүд ЖИШЭЭ) */
+const PACKAGES = [
+  {id:"d86",   diamonds:86,   bonus:0,  price:6500,   size:1},
+  {id:"d172",  diamonds:172,  bonus:0,  price:12900,  size:1},
+  {id:"d257",  diamonds:257,  bonus:0,  price:19300,  size:2},
+  {id:"d344",  diamonds:344,  bonus:0,  price:25800,  size:2},
+  {id:"d429",  diamonds:429,  bonus:0,  price:32200,  size:2},
+  {id:"d514",  diamonds:514,  bonus:0,  price:38500,  size:3},
+  {id:"d706",  diamonds:706,  bonus:0,  price:52900,  size:3},
+  {id:"d878",  diamonds:878,  bonus:0,  price:65800,  size:3},
+  {id:"d1050", diamonds:1050, bonus:0,  price:78700,  size:4},
+  {id:"d2195", diamonds:2195, bonus:0,  price:164500, size:4},
+  {id:"weekly",  pass:true, name:"Weekly Diamond Pass", note:"7 хоногийн урамшуулал", price:11500},
+  {id:"twilight",pass:true, name:"Twilight Pass",       note:"Сарын урамшуулал",      price:39000}
+];
+/* ====================================================== */
+
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString("mn-MN").replace(/,/g," ") + "₮";
+let sel = null;
+
+/* Header, мэдээлэл */
+document.title = SHOP.name + " | Mobile Legends Diamond худалдаа";
+$("shopName").textContent = SHOP.name;
+$("telTop").textContent = SHOP.phone; $("telTop").href = "tel:" + SHOP.phone;
+$("fbTop").href = SHOP.facebook;
+$("fSpeed").textContent = SHOP.speed;
+$("iTime").textContent = "Төлбөр баталгаажсанаас хойш " + SHOP.speed.replace(" орно","") + " дотор орно. Өндөр ачааллын үед арай удаж болно.";
+
+/* Багцууд */
+function gem(size){
+  const w = 18 + size*8;
+  const grads = ["gA","gB","gC","gB"];
+  let out = "";
+  for(let i=0;i<Math.min(size,3);i++){
+    out += `<svg viewBox="0 0 24 24" style="width:${w - i*3}px;height:${w - i*3}px;margin-left:${i? -8:0}px" aria-hidden="true"><polygon points="12,1 22,9 12,23 2,9" fill="url(#${grads[(size+i)%3]})"/><polygon points="12,1 22,9 12,9" fill="#fff" opacity=".3"/><polygon points="2,9 12,9 12,23" fill="#000" opacity=".16"/></svg>`;
+  }
+  return out;
+}
+$("pkGrid").innerHTML = PACKAGES.map(p => p.pass ? `
+  <button class="pk pass" data-id="${p.id}" aria-pressed="false">
+    <span class="tick" aria-hidden="true">✓</span>
+    <span class="g" aria-hidden="true">🎟️</span>
+    <span class="amt" style="font-size:17px">${p.name}</span>
+    <span class="bonus">${p.note}</span>
+    <span class="pr">${fmt(p.price)}</span>
+  </button>` : `
+  <button class="pk" data-id="${p.id}" aria-pressed="false">
+    <span class="tick" aria-hidden="true">✓</span>
+    <span class="g">${gem(p.size)}</span>
+    <span class="amt">${p.diamonds}<small>diamond</small></span>
+    ${p.bonus?`<span class="bonus">+${p.bonus} урамшуулал</span>`:""}
+    <span class="pr">${fmt(p.price)}</span>
+  </button>`).join("");
+
+const label = p => p.pass ? p.name : p.diamonds + (p.bonus? " +" + p.bonus : "") + " diamond";
+
+$("pkGrid").addEventListener("click", e => {
+  const b = e.target.closest(".pk"); if(!b) return;
+  sel = PACKAGES.find(p => p.id === b.dataset.id);
+  document.querySelectorAll(".pk").forEach(x => x.setAttribute("aria-pressed", x===b ? "true":"false"));
+  refresh();
+});
+["uid","zone"].forEach(k => $(k).addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g,""); refresh(); }));
+
+function refresh(){
+  $("sPk").textContent = sel ? label(sel) : "Сонгоогүй";
+  $("sTotal").textContent = sel ? fmt(sel.price) : "0₮";
+  const u = $("uid").value, z = $("zone").value;
+  $("sId").textContent = u ? (u + (z ? " (" + z + ")" : "")) : "-";
+  $("bar").classList.toggle("show", !!sel && $("result").className.indexOf("show")<0);
+  if(sel){ $("bPk").textContent = label(sel); $("bPr").textContent = fmt(sel.price); }
+}
+
+function fail(m){ $("err").textContent = m; }
+
+$("make").addEventListener("click", () => {
+  const u = $("uid").value.trim(), z = $("zone").value.trim(), tel = $("tel").value.trim();
+  if(!u || u.length < 6){ fail("Player ID-аа зөв бичнэ үү (6-12 орон)."); $("uid").focus(); return; }
+  if(!z || z.length < 3){ fail("Zone ID-аа зөв бичнэ үү (3-6 орон)."); $("zone").focus(); return; }
+  if(!sel){ fail("Эхлээд diamond-ын багцаа сонгоно уу."); $("h2").scrollIntoView({behavior:"smooth"}); return; }
+  if(!/^[0-9+\s-]{8,}$/.test(tel)){ fail("Утасны дугаараа зөв бичнэ үү."); $("tel").focus(); return; }
+  if(!$("ok").checked){ fail("ID зөв эсэхээ баталгаажуулах нүдийг тэмдэглэнэ үү."); return; }
+  fail("");
+  const no = "ML" + Date.now().toString().slice(-6);
+  const text =
+`Захиалга #${no}
+Багц: ${label(sel)}
+Player ID: ${u}
+Zone ID: ${z}
+Дүн: ${fmt(sel.price)}
+Утас: ${tel}
+Төлбөр төлсөн (гүйлгээний зургийг хавсаргав)`;
+  $("rNo").textContent = no;
+  $("bBank").textContent = SHOP.bank; $("bAcc").textContent = SHOP.account; $("bName").textContent = SHOP.holder;
+  $("bAmt").textContent = fmt(sel.price); $("bRef").textContent = no;
+  $("rText").textContent = text;
+  $("fbSend").href = SHOP.facebook;
+  $("smsSend").href = "sms:" + SHOP.phone + "?&body=" + encodeURIComponent(text);
+  $("copy").onclick = async () => {
+    try{ await navigator.clipboard.writeText(text); toast("Хуулагдлаа"); }
+    catch(_){ const r=document.createRange(); r.selectNodeContents($("rText")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast("Текстийг сонгосон, хуулна уу"); }
+  };
+  $("form").style.display = "none";
+  $("result").classList.add("show");
+  $("bar").classList.remove("show");
+  $("result").scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+$("again").addEventListener("click", () => {
+  sel = null; ["uid","zone","tel"].forEach(k => $(k).value = ""); $("ok").checked = false;
+  document.querySelectorAll(".pk").forEach(x => x.setAttribute("aria-pressed","false"));
+  $("result").classList.remove("show"); $("form").style.display = "";
+  refresh(); window.scrollTo({top:0, behavior:"smooth"});
+});
+
+let tt;
+function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("show"),1800); }
+refresh();
+</script>
+</body>
+</html>
